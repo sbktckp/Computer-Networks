@@ -73,12 +73,12 @@ chmod +x run_*
 ```bash
 cd "/workspaces/Computer-Networks/Lab 7 - UDP Client-Server Programs"
 chmod +x run_*
-./run_7.1_udp_server             # start this first, in its own terminal
+./run_7.2_calculator_server 9072      # start this first, in its own terminal
 ```
 ```bash
 cd "/workspaces/Computer-Networks/Lab 7 - UDP Client-Server Programs"
 chmod +x run_*
-./run_7.2_udp_client              # then this, in a second terminal
+./run_7.2_calculator_client 127.0.0.1 9072  # then this, in a second terminal
 ```
 
 ```bash
@@ -117,8 +117,8 @@ chmod +x run
 ./run 5.1_chat_client                # Lab 5, chat client
 ./run 6.1_concurrent_chat_server         # Lab 6, concurrent server
 ./run 6.1_concurrent_chat_client         # Lab 6, chat client (run several at once)
-./run 7.1_udp_server                 # Lab 7, UDP server
-./run 7.2_udp_client                 # Lab 7, UDP client
+./run 7.2_calculator_server          # Lab 7, question 7.2's server (server/client share
+./run 7.2_calculator_client          # a numeric prefix, so use the full name to pick one)
 ./run 1.1_calculator_server         # Lab Test-1, calculator server
 ./run 1.1_calculator_client         # Lab Test-1, calculator client
 ```
@@ -151,7 +151,7 @@ identically everywhere.
 | 4 | [Lab 4 - TCP Client-Server Programs](<Lab 4 - TCP Client-Server Programs>) | Six client/server pairs: connection basics, client info, one-way messaging, echo, uppercase, reverse |
 | 5 | [Lab 5 - TCP Chat Application](<Lab 5 - TCP Chat Application>) | Interactive two-way TCP chat, ends on "logout" from either side |
 | 6 | [Lab 6 - Concurrent Chat Server](<Lab 6 - Concurrent Chat Server>) | fork()-based concurrent chat server: one child process per client, per-client "logout", client IP printed with each message |
-| 7 | [Lab 7 - UDP Client-Server Programs](<Lab 7 - UDP Client-Server Programs>) | Connectionless UDP client/server: sendto()/recvfrom(), hard-coded server IP via inet_pton() |
+| 7 | [Lab 7 - UDP Client-Server Programs](<Lab 7 - UDP Client-Server Programs>) | Six UDP client/server pairs: message + ack, calculator, string reversal, even/odd checker, uppercase, continuous exchange |
 | Lab Test 1 | [Lab Test-1](<Lab Test-1>) | TCP calculator (+, -, *, /, division-by-zero handling), TCP word count |
 
 ## Full vs Compact
