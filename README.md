@@ -16,7 +16,7 @@ Once the terminal is open, there are three ways to run any program:
 
 **1. Run a program directly** (fastest, one command per question):
 
-Every block below jumps to the repo root first, so it's copy-paste
+Every block below jumps to the repo root first, so it is copy-paste
 safe regardless of where your terminal currently is, and restores the
 executable bit before running (it doesn't survive a fresh clone).
 
@@ -71,6 +71,17 @@ chmod +x run_*
 ```
 
 ```bash
+cd "/workspaces/Computer-Networks/Lab 7 - UDP Client-Server Programs"
+chmod +x run_*
+./run_7.1_udp_server             # start this first, in its own terminal
+```
+```bash
+cd "/workspaces/Computer-Networks/Lab 7 - UDP Client-Server Programs"
+chmod +x run_*
+./run_7.2_udp_client              # then this, in a second terminal
+```
+
+```bash
 cd "/workspaces/Computer-Networks/Lab Test-1"
 chmod +x run_*
 ./run_1.1_calculator_server 9191      # start this first, in its own terminal
@@ -81,11 +92,11 @@ chmod +x run_*
 ./run_1.1_calculator_client 127.0.0.1 9191  # then this, in a second terminal
 ```
 
-Client/server programs like Lab 3, Lab 4, Lab 5, Lab 6, and Lab Test-1
-need two terminal tabs open at once, one running the server, one
-running the client against it (Lab 6 can take three or more, to show
-several clients chatting at once). See that week's README for the
-exact walkthrough.
+Client/server programs like Lab 3, Lab 4, Lab 5, Lab 6, Lab 7, and Lab
+Test-1 need two terminal tabs open at once, one running the server,
+one running the client against it (Lab 6 can take three or more, to
+show several clients chatting at once). See that week's README for
+the exact walkthrough.
 
 Every `run_*` script compiles fresh each time it runs, so editing the
 `.c` file and re-running picks up the change immediately.
@@ -106,6 +117,8 @@ chmod +x run
 ./run 5.1_chat_client                # Lab 5, chat client
 ./run 6.1_concurrent_chat_server         # Lab 6, concurrent server
 ./run 6.1_concurrent_chat_client         # Lab 6, chat client (run several at once)
+./run 7.1_udp_server                 # Lab 7, UDP server
+./run 7.2_udp_client                 # Lab 7, UDP client
 ./run 1.1_calculator_server         # Lab Test-1, calculator server
 ./run 1.1_calculator_client         # Lab Test-1, calculator client
 ```
@@ -138,6 +151,7 @@ identically everywhere.
 | 4 | [Lab 4 - TCP Client-Server Programs](<Lab 4 - TCP Client-Server Programs>) | Six client/server pairs: connection basics, client info, one-way messaging, echo, uppercase, reverse |
 | 5 | [Lab 5 - TCP Chat Application](<Lab 5 - TCP Chat Application>) | Interactive two-way TCP chat, ends on "logout" from either side |
 | 6 | [Lab 6 - Concurrent Chat Server](<Lab 6 - Concurrent Chat Server>) | fork()-based concurrent chat server: one child process per client, per-client "logout", client IP printed with each message |
+| 7 | [Lab 7 - UDP Client-Server Programs](<Lab 7 - UDP Client-Server Programs>) | Connectionless UDP client/server: sendto()/recvfrom(), hard-coded server IP via inet_pton() |
 | Lab Test 1 | [Lab Test-1](<Lab Test-1>) | TCP calculator (+, -, *, /, division-by-zero handling), TCP word count |
 
 ## Full vs Compact
