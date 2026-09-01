@@ -2,24 +2,27 @@
 
 ## Run in your Codespace terminal
 
-This is a client and server pair, so it needs **two terminal tabs**:
-start the server first, then run the client against it. To open a
-second tab, click the `+` in the terminal panel, or use
+Every question is a client and server pair, so each needs **two terminal
+tabs**: start that question's server first, then run its client against
+it. To open a second tab, click the `+` in the terminal panel, or use
 `Terminal -> New Terminal`.
 
-Each block below is self-contained and copy-paste safe from any
-directory: it `cd`s straight to this folder and restores the
-executable bit before running (the bit does not survive a fresh
-clone). These use the standard Codespaces path,
-`/workspaces/Computer-Networks`; if you cloned elsewhere, swap in your
-own path.
+Each question below uses its own port, 9071 through 9076, so you can
+leave several pairs running in different tabs without collisions. Each
+block is self-contained and copy-paste safe from any directory: it
+`cd`s straight to this folder and restores the executable bit before
+running (the bit does not survive a fresh clone). These use the
+standard Codespaces path, `/workspaces/Computer-Networks`; if you
+cloned elsewhere, swap in your own path.
+
+### 7.1 Message Exchange with Acknowledgment
 
 Terminal 1:
 
 ```bash
 cd "/workspaces/Computer-Networks/Lab 7 - UDP Client-Server Programs"
 chmod +x run_*
-./run_7.1_udp_server
+./run_7.1_message_ack_server 9071
 ```
 
 Terminal 2:
@@ -27,65 +30,149 @@ Terminal 2:
 ```bash
 cd "/workspaces/Computer-Networks/Lab 7 - UDP Client-Server Programs"
 chmod +x run_*
-./run_7.2_udp_client
+./run_7.1_message_ack_client 127.0.0.1 9071
 ```
 
-No typing needed. The client sends `"Hello from client"`, the server
-prints it and replies with `"Hello from server"`, and the client
-prints that reply and exits. The server keeps running after that
-single exchange (`recvfrom()` only serves one datagram in this code),
-so `Ctrl+C` it when you're done.
+Type a message on the client. It's sent to the server, which prints it,
+then prompts you (in the server's terminal) to type an acknowledgment
+back. The client prints that acknowledgment and both sides exit, this
+is a single exchange, not a loop, see 7.6 for the looping version.
 
-### Running across two different computers
+### 7.2 Simple Calculator
 
-Unlike the TCP labs, this pair doesn't take the server address as a
-command-line argument, since it's meant to demonstrate hard-coding a
-peer's address the way `7.2_udp_client.c` does. If you're running the
-server and client on two separate machines on the same network:
+Terminal 1:
 
-1. On the **server** machine, find its IP address (`ip addr` or
-   `hostname -I` on Linux, `ipconfig` on Windows) and run
-   `./run_7.1_udp_server`.
-2. In `7.2_udp_client.c`, replace `"192.168.1.10"` with that server
-   machine's actual IP address:
+```bash
+cd "/workspaces/Computer-Networks/Lab 7 - UDP Client-Server Programs"
+chmod +x run_*
+./run_7.2_calculator_server 9072
+```
 
-   ```c
-   // Server computer's IP address
-   inet_pton(AF_INET, "192.168.1.10", &servaddr.sin_addr);
-   // "192.168.1.10" IP address of the computer whom client wants to connect
-   ```
+Terminal 2:
 
-3. Run `./run_7.2_udp_client` on the client machine. `run_7.2_udp_client`
-   recompiles from source every time, so the edit above takes effect
-   immediately, no separate build step needed.
+```bash
+cd "/workspaces/Computer-Networks/Lab 7 - UDP Client-Server Programs"
+chmod +x run_*
+./run_7.2_calculator_client 127.0.0.1 9072
+```
 
-Both machines need to be reachable on the same network (same LAN, or
-the port forwarded/opened through any firewall) since UDP has no
-connection handshake to fail loudly if they can't reach each other,
-a `sendto()` to an unreachable address can simply appear to hang on
-the client's `recvfrom()`.
+Enter a number, an operator (`+ - * /`), and a second number when
+prompted. The server computes the result and sends it back. Dividing
+by zero returns an error message instead of crashing either side.
+
+### 7.3 String Reversal Service
+
+Terminal 1:
+
+```bash
+cd "/workspaces/Computer-Networks/Lab 7 - UDP Client-Server Programs"
+chmod +x run_*
+./run_7.3_reverse_string_server 9073
+```
+
+Terminal 2:
+
+```bash
+cd "/workspaces/Computer-Networks/Lab 7 - UDP Client-Server Programs"
+chmod +x run_*
+./run_7.3_reverse_string_client 127.0.0.1 9073
+```
+
+Type `hello` and `olleh` comes back.
+
+### 7.4 Even/Odd Checker
+
+Terminal 1:
+
+```bash
+cd "/workspaces/Computer-Networks/Lab 7 - UDP Client-Server Programs"
+chmod +x run_*
+./run_7.4_even_odd_server 9074
+```
+
+Terminal 2:
+
+```bash
+cd "/workspaces/Computer-Networks/Lab 7 - UDP Client-Server Programs"
+chmod +x run_*
+./run_7.4_even_odd_client 127.0.0.1 9074
+```
+
+Type `17` and `17 is Odd` comes back.
+
+### 7.5 Uppercase Conversion
+
+Terminal 1:
+
+```bash
+cd "/workspaces/Computer-Networks/Lab 7 - UDP Client-Server Programs"
+chmod +x run_*
+./run_7.5_uppercase_server 9075
+```
+
+Terminal 2:
+
+```bash
+cd "/workspaces/Computer-Networks/Lab 7 - UDP Client-Server Programs"
+chmod +x run_*
+./run_7.5_uppercase_client 127.0.0.1 9075
+```
+
+Type `hello world` and `HELLO WORLD` comes back.
+
+### 7.6 Continuous Message Exchange
+
+Terminal 1:
+
+```bash
+cd "/workspaces/Computer-Networks/Lab 7 - UDP Client-Server Programs"
+chmod +x run_*
+./run_7.6_continuous_exchange_server 9076
+```
+
+Terminal 2:
+
+```bash
+cd "/workspaces/Computer-Networks/Lab 7 - UDP Client-Server Programs"
+chmod +x run_*
+./run_7.6_continuous_exchange_client 127.0.0.1 9076
+```
+
+The client speaks first each round, the server replies, and it keeps
+going back and forth. Type `exit` on either side (client or server
+terminal) to end the session for both.
 
 ### From the repo root instead
+
+Server and client share a number, so give the full name rather than
+just `7.2`:
 
 ```bash
 cd /workspaces/Computer-Networks
 chmod +x run
-./run 7.1_udp_server
-./run 7.2_udp_client
+./run 7.2_calculator_server 9072
+./run 7.2_calculator_client 127.0.0.1 9072
 ```
 
 ### If the port is already in use
 
-Port 8080 is hard-coded in both files (`#define PORT 8080`), matching
-the slides this lab is based on. To use a different port, edit the
-`#define PORT` line in both `7.1_udp_server.c` and `7.2_udp_client.c`
-before running, they must match.
+Pick a different number. Every program takes the port as an argument:
+
+```bash
+./run_7.X_..._server <port>              # default: 8080
+./run_7.X_..._client <server_ip> <port>  # defaults: 127.0.0.1 8080
+```
 
 ## Questions
 
 | No. | Server | Client | What it does |
 |-----|--------|--------|---------------|
-| 7.1 | `7.1_udp_server.c` | `7.2_udp_client.c` | Connectionless UDP exchange: client sends a greeting via `sendto()`, server receives it with `recvfrom()` and sends one back |
+| 7.1 | `7.1_message_ack_server.c` | `7.1_message_ack_client.c` | Client sends a keyboard-typed message; server displays it and sends back a keyboard-typed acknowledgment |
+| 7.2 | `7.2_calculator_server.c` | `7.2_calculator_client.c` | Client sends two numbers and an operator (`+ - * /`); server computes and returns the result |
+| 7.3 | `7.3_reverse_string_server.c` | `7.3_reverse_string_client.c` | Server reverses the received string and sends it back |
+| 7.4 | `7.4_even_odd_server.c` | `7.4_even_odd_client.c` | Server determines whether the received integer is even or odd |
+| 7.5 | `7.5_uppercase_server.c` | `7.5_uppercase_client.c` | Server converts the received string to uppercase and sends it back |
+| 7.6 | `7.6_continuous_exchange_server.c` | `7.6_continuous_exchange_client.c` | Client and server continuously exchange typed messages in a loop; either side can end it by sending `exit` |
 
 ## Theory
 
@@ -103,49 +190,56 @@ none of that:
 - **`sendto()`/`recvfrom()` instead of `send()`/`read()`.** Every send
   names its destination address explicitly, since the socket isn't tied
   to one peer. Every receive fills in *who it came from* via an output
-  parameter, which is how the server in `7.1_udp_server.c` learns the
-  client's address to reply to without ever having "connected" to it.
+  parameter, which is how every server in this lab learns the client's
+  address to reply to without ever having "connected" to it.
 - **Datagrams, not a byte stream.** Each `sendto()` call is one discrete
   packet; the matching `recvfrom()` gets exactly those bytes, never
   merged with another call the way TCP can merge two `send()`s (see Lab
-  4's README on message framing). Nothing here needed a framing scheme
-  for that reason.
+  4's README on message framing). This is why 7.2's client can send
+  `"12 + 5"` as one datagram and the server can parse it with a single
+  `sscanf()`, no framing scheme needed.
 - **No delivery guarantee.** TCP retransmits and orders automatically;
   UDP does not. A datagram can be dropped, duplicated, or arrive out of
   order and neither side is told. This is the trade for UDP's lower
   overhead, and it's why UDP suits things like DNS lookups or streaming
   media over strict in-order delivery.
 
-### `MSG_CONFIRM` and `MSG_WAITALL`
+### Why 7.1 and 7.6 look similar but aren't
 
-Both appear as the `flags` argument to `sendto()`/`recvfrom()`:
+7.1 is a single request/reply: client sends once, server replies once,
+both sides exit. 7.6 wraps the same `sendto()`/`recvfrom()` pair in a
+loop on both sides, alternating turns (client sends, server replies,
+repeat) until either side types `exit`. The loop is the only real
+difference, the underlying UDP calls are identical, which is the same
+relationship Lab 4 has between its one-shot 4.1 and its looping
+4.4-4.6.
 
-- **`MSG_CONFIRM`** (on the sending side) tells the link layer that
-  forward progress happened, i.e. a valid reply was already received
-  from this peer, so it doesn't need to re-probe the neighbor (ARP)
-  before sending again. It's a Linux-specific optimization and has no
-  effect on the data itself.
-- **`MSG_WAITALL`** (on the receiving side) tells `recvfrom()` to block
-  until the full requested length is available rather than returning as
-  soon as anything arrives. For UDP, one `recvfrom()` already returns at
-  most one whole datagram, so this mainly matters when the buffer is
-  smaller than the incoming datagram.
+### The read/transform/send pattern (7.3-7.5)
 
-### Why the client hard-codes an IP instead of taking one as an argument
+Questions 7.3, 7.4, and 7.5 share one shape with Lab 4's 4.4-4.6:
+`recvfrom()` a message, transform it, `sendto()` the result back. Only
+the transform step changes:
 
-The TCP clients in Labs 3-6 accept the server's address as a
-command-line argument (`argv[1]`). `7.2_udp_client.c` instead calls
+- **7.3 (reverse)**: an in-place two-pointer swap, one index walking in
+  from the start of the buffer, one from the end, meeting in the
+  middle.
+- **7.4 (even/odd)**: `sscanf()` the datagram as an integer and check
+  `% 2`.
+- **7.5 (uppercase)**: each byte is passed through `toupper()` in
+  place. Reading each byte as `unsigned char` before the call avoids
+  undefined behavior from a negative `char` value on bytes >= 128.
 
-```c
-inet_pton(AF_INET, "192.168.1.10", &servaddr.sin_addr);
-```
+### 7.2's message format
 
-with the address written directly into the source. This mirrors the
-lab material, which hard-codes the peer's address to keep the
-`sockaddr_in` setup isolated from `argv`/`atoi` parsing while that
-material is being taught. The trade-off is that this address must be
-edited and recompiled for every different server machine, see
-"Running across two different computers" above.
+Question 2 needs to send two numbers and an operator in one datagram.
+Rather than three separate `sendto()` calls (which would need its own
+framing to know where one value ends and the next begins), the client
+formats everything into a single line, `"12 + 5"`, and the server
+recovers all three fields with one `sscanf(buffer, "%lf %c %lf", &a,
+&op, &b)`. This is the same reasoning as 7.2's answer to the theory
+question above: one datagram is already one complete message, so
+packing multiple values into it is simpler than trying to send them
+separately.
 
 ## Design notes
 
@@ -154,10 +248,16 @@ edited and recompiled for every different server machine, see
   valid bit pattern, on some malformed input, so a parsing failure can
   silently look like a valid address. `inet_pton()` has an unambiguous
   return value.
-- **The server binds to `INADDR_ANY`**, so it accepts datagrams
+- **Every server binds to `INADDR_ANY`**, so it accepts datagrams
   addressed to any of the machine's network interfaces, not just one
   specific local IP.
-- **This exchange is one-shot.** The server calls `recvfrom()` once,
-  replies once, and exits; it does not loop to serve further clients
-  the way the TCP echo/uppercase/reverse servers in Lab 4 do. Re-run
-  `run_7.1_udp_server` for another exchange.
+- **`fgets()` over `scanf("%s")`** in every interactive prompt:
+  `scanf("%s")` stops at the first whitespace, silently truncating any
+  multi-word message. `fgets()` reads the whole line.
+- **Every server takes the port as `argv[1]`, every client takes the
+  server IP and port as `argv[1]`/`argv[2]`**, both falling back to
+  sensible defaults (`8080`, `127.0.0.1`) when omitted, matching Lab
+  4's argument convention rather than hard-coding either value.
+- **7.1-7.5 are one-shot**, matching how each question is phrased:
+  one `recvfrom()`, one reply, then exit. Only 7.6 loops, since it's
+  the one question that explicitly asks for continuous exchange.
