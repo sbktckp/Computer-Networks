@@ -67,7 +67,7 @@ int main(int argc, char *argv[]) {
         exit(EXIT_FAILURE);
     }
 
-    struct sockaddr_in servaddr, cliaddr;
+    struct sockaddr_in servaddr;
     memset(&servaddr, 0, sizeof(servaddr));
 
     servaddr.sin_family      = AF_INET;
@@ -89,7 +89,8 @@ int main(int argc, char *argv[]) {
 
     /* Serve clients one request at a time, forever. Ctrl+C to stop. */
     for (;;) {
-        struct sockaddr_in from = cliaddr;
+        struct sockaddr_in from;
+        memset(&from, 0, sizeof(from));
         socklen_t len = sizeof(from);
 
         int n = (int)recvfrom(sockfd, buffer, sizeof(buffer) - 1, 0,
