@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Compiles and runs 8.1_calculator_client.c directly. Usage: ./run_8.1_calculator_client [args...]
+set -euo pipefail
+dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+src="$dir/8.1_calculator_client.c"
+bin="$(mktemp)"
+libs=()
+case "$(uname -s)" in
+    MINGW*|MSYS*|CYGWIN*) libs=(-lws2_32) ;;
+esac
+gcc -std=c17 -O2 -Wall -Wextra -Wpedantic -o "$bin" "$src" "${libs[@]}"
+exec "$bin" "$@"

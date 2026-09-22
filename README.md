@@ -92,11 +92,22 @@ chmod +x run_*
 ./run_1.1_calculator_client 127.0.0.1 9191  # then this, in a second terminal
 ```
 
-Client/server programs like Lab 3, Lab 4, Lab 5, Lab 6, Lab 7, and Lab
-Test-1 need two terminal tabs open at once, one running the server,
-one running the client against it (Lab 6 can take three or more, to
-show several clients chatting at once). See that week's README for
-the exact walkthrough.
+```bash
+cd "/workspaces/Computer-Networks/Lab 8 - UDP Calculator Client-Server"
+chmod +x run_*
+./run_8.1_calculator_server 9080      # start this first, in its own terminal
+```
+```bash
+cd "/workspaces/Computer-Networks/Lab 8 - UDP Calculator Client-Server"
+chmod +x run_*
+./run_8.1_calculator_client 127.0.0.1 9080  # then this, in a second terminal
+```
+
+Client/server programs like Lab 3, Lab 4, Lab 5, Lab 6, Lab 7, Lab 8,
+and Lab Test-1 need two terminal tabs open at once, one running the
+server, one running the client against it (Lab 6 can take three or
+more, to show several clients chatting at once). See that week's
+README for the exact walkthrough.
 
 Every `run_*` script compiles fresh each time it runs, so editing the
 `.c` file and re-running picks up the change immediately.
@@ -121,6 +132,8 @@ chmod +x run
 ./run 7.2_calculator_client          # a numeric prefix, so use the full name to pick one)
 ./run 1.1_calculator_server         # Lab Test-1, calculator server
 ./run 1.1_calculator_client         # Lab Test-1, calculator client
+./run 8.1_calculator_server          # Lab 8, integer UDP calculator server (loops
+./run 8.1_calculator_client          # forever, serves multiple clients sequentially)
 ```
 
 **3. Use `make`** (builds every program in every week at once into `bin/`):
@@ -152,6 +165,7 @@ identically everywhere.
 | 5 | [Lab 5 - TCP Chat Application](<Lab 5 - TCP Chat Application>) | Interactive two-way TCP chat, ends on "logout" from either side |
 | 6 | [Lab 6 - Concurrent Chat Server](<Lab 6 - Concurrent Chat Server>) | fork()-based concurrent chat server: one child process per client, per-client "logout", client IP printed with each message |
 | 7 | [Lab 7 - UDP Client-Server Programs](<Lab 7 - UDP Client-Server Programs>) | Six UDP client/server pairs: message + ack, calculator, string reversal, even/odd checker, uppercase, continuous exchange |
+| 8 | [Lab 8 - UDP Calculator Client-Server](<Lab 8 - UDP Calculator Client-Server>) | Integer UDP calculator: server loops forever serving clients sequentially, prints client IP, handles division-by-zero and unsupported operators; cross-platform (Winsock + BSD sockets) |
 | Lab Test 1 | [Lab Test-1](<Lab Test-1>) | TCP calculator (+, -, *, /, division-by-zero handling), TCP word count |
 
 ## Full vs Compact
