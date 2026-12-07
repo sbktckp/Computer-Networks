@@ -14,7 +14,7 @@ it. To open a second tab, click the `+` in the terminal panel, or use
 `/workspaces/Computer-Networks`; if you cloned elsewhere, swap in your
 own path.
 
-Terminal 1 (leave this running — it serves every client that connects):
+Terminal 1 (leave this running: it serves every client that connects):
 
 ```bash
 cd "/workspaces/Computer-Networks/Lab 8 - UDP Calculator Client-Server"
@@ -23,7 +23,7 @@ chmod +x run_*
 ```
 
 Terminal 2 (run as many times, or with as many concurrent clients, as
-you like — the server keeps looping):
+you like: the server keeps looping):
 
 ```bash
 cd "/workspaces/Computer-Networks/Lab 8 - UDP Calculator Client-Server"
